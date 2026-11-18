@@ -21,10 +21,10 @@ namespace OnlineLearningPlatform_Efc03A.Contexts
         }
 
         public DbSet<Instructor> Instructors { get; set; }
-        public DbSet<Course> courses { get; set; }
+        public DbSet<Course> Courses { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Enrollment> Enrollments { get; set; }
-        public DbSet<Student> students { get; set; }
+        public DbSet<Student> Students { get; set; }
       
     }
 }

@@ -12,6 +12,7 @@ namespace OnlineLearningPlatform_Efc03A.Models
         public string FullName { get; set; }
         public string EmailAddress { get; set; }
         public DateOnly DateOfBirth { get; set; }
+
         // (Many-To-Many) : Many Student can Enroll Many Courses
         public List<Enrollment> Courses { get; set; }
 

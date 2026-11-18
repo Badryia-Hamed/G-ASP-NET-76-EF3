@@ -15,7 +15,7 @@ namespace OnlineLearningPlatform_Efc03A.Models
         public DateTime JoinningDate { get; set; }
         
         // (One-To-Many) : Instractor Publishes Many Courses
-        public Course CoursePublication { get; set; }
+        public List<Course> Publish { get; set; }
 
     }
 }

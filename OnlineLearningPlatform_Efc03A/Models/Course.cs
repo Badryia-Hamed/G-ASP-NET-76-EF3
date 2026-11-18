@@ -13,7 +13,7 @@ namespace OnlineLearningPlatform_Efc03A.Models
         public string Titel { get; set; }
         public string Description { get; set; }
         public decimal Price { get; set; }
-        public Level StudentLevel { get; set; } // Enum
+        public Level CourseLevel { get; set; } // Enum
         public bool IsPublished { get; set; } // Only published courses accept enrollments.
         public DateTime? PublishedDate { get; set; }
 
