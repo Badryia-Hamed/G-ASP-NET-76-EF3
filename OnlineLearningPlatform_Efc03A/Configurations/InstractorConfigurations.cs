@@ -26,11 +26,11 @@ namespace OnlineLearningPlatform_Efc03A.Configurations
             // Data Seeding 
             builder.HasData(new Instructor[]
             {
-                new Instructor{Id = 1 , FullName = "Omer Said", Biography = "Front-end Developer",EmailAddress = "Omer@gmail.com", JoinningDate = new DateTime(10/10/2010)},
-                new Instructor{Id = 2 , FullName = "Ahmed Amr", Biography = "Mobile Developer",EmailAddress = "Ahmed@gmail.com", JoinningDate = new DateTime(10/10/2010)},
-                new Instructor{Id = 3 , FullName = "Mostafa Ahmed", Biography = "Backend Developer",EmailAddress = "Mostafa@gmail.com", JoinningDate = new DateTime(10/10/2010)},
+                new Instructor{Id = 1 , FullName = "Omer Said", Biography = "React Developer",EmailAddress = "Omer@gmail.com", JoinningDate = new DateTime(2010/10/10)},
+                new Instructor{Id = 2 , FullName = "Ahmed Amr", Biography = "Angular Developer",EmailAddress = "Ahmed@gmail.com", JoinningDate = new DateTime(2010/10/10)},
+                new Instructor{Id = 3 , FullName = "Mostafa Ahmed", Biography = "React Developer",EmailAddress = "Mostafa@gmail.com", JoinningDate = new DateTime(2010/10/10)},
             });
-                   
+
         }
     }
 }

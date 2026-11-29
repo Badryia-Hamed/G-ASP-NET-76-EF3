@@ -8,8 +8,8 @@ namespace OnlineLearningPlatform_Efc03A.Enums
 {
     public enum Status
     {
+        Completed = 1,
         Active,
-        Completed,
         Dropped
     }
 }

@@ -28,7 +28,8 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                         name: "FK_Categories_Categories_ParentCategoryId",
                         column: x => x.ParentCategoryId,
                         principalTable: "Categories",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -48,7 +49,7 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "students",
+                name: "Students",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -59,11 +60,11 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_students", x => x.Id);
+                    table.PrimaryKey("PK_Students", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "courses",
+                name: "Courses",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -71,7 +72,7 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                     Titel = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     Price = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
-                    StudentLevel = table.Column<int>(type: "int", nullable: false),
+                    CourseLevel = table.Column<int>(type: "int", nullable: false),
                     IsPublished = table.Column<bool>(type: "bit", nullable: false),
                     PublishedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     PublisherId = table.Column<int>(type: "int", nullable: false),
@@ -79,15 +80,15 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_courses", x => x.Id);
+                    table.PrimaryKey("PK_Courses", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_courses_Categories_CategoryId",
+                        name: "FK_Courses_Categories_CategoryId",
                         column: x => x.CategoryId,
                         principalTable: "Categories",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_courses_Instructors_PublisherId",
+                        name: "FK_Courses_Instructors_PublisherId",
                         column: x => x.PublisherId,
                         principalTable: "Instructors",
                         principalColumn: "Id",
@@ -101,23 +102,25 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                     CourseId = table.Column<int>(type: "int", nullable: false),
                     StudentId = table.Column<int>(type: "int", nullable: false),
                     EnrollmentDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ProgressPercentage = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    ProgressPercentage = table.Column<decimal>(type: "decimal(5,2)", precision: 5, scale: 2, nullable: false),
                     EnrollmentStatus = table.Column<int>(type: "int", nullable: false),
-                    FinalGrade = table.Column<decimal>(type: "decimal(18,2)", nullable: true)
+                    FinalGrade = table.Column<decimal>(type: "decimal(5,2)", precision: 5, scale: 2, nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Enrollments", x => new { x.CourseId, x.StudentId });
+                    table.CheckConstraint("ck_Enrollment_FinalGrade_Constraint", "EnrollmentStatus = 1 OR FinalGrade IS NULL ");
+                    table.CheckConstraint("ck_Enrollment_ProgressPercentage_Constraint", "ProgressPercentage >= 0 AND ProgressPercentage <= 100");
                     table.ForeignKey(
-                        name: "FK_Enrollments_courses_CourseId",
+                        name: "FK_Enrollments_Courses_CourseId",
                         column: x => x.CourseId,
-                        principalTable: "courses",
+                        principalTable: "Courses",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Enrollments_students_StudentId",
+                        name: "FK_Enrollments_Students_StudentId",
                         column: x => x.StudentId,
-                        principalTable: "students",
+                        principalTable: "Students",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -128,13 +131,13 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                 column: "ParentCategoryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_courses_CategoryId",
-                table: "courses",
+                name: "IX_Courses_CategoryId",
+                table: "Courses",
                 column: "CategoryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_courses_PublisherId",
-                table: "courses",
+                name: "IX_Courses_PublisherId",
+                table: "Courses",
                 column: "PublisherId");
 
             migrationBuilder.CreateIndex(
@@ -150,10 +153,10 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                 name: "Enrollments");
 
             migrationBuilder.DropTable(
-                name: "courses");
+                name: "Courses");
 
             migrationBuilder.DropTable(
-                name: "students");
+                name: "Students");
 
             migrationBuilder.DropTable(
                 name: "Categories");

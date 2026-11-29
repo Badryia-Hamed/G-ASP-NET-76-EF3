@@ -12,7 +12,7 @@ using OnlineLearningPlatform_Efc03A.Contexts;
 namespace OnlineLearningPlatform_Efc03A.Migrations
 {
     [DbContext(typeof(OnlineLearningDbContext))]
-    [Migration("20261118122855_InitialCreate")]
+    [Migration("20261127212437_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -61,6 +61,9 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
+                    b.Property<int>("CourseLevel")
+                        .HasColumnType("int");
+
                     b.Property<string>("Description")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
@@ -77,9 +80,6 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                     b.Property<int>("PublisherId")
                         .HasColumnType("int");
 
-                    b.Property<int>("StudentLevel")
-                        .HasColumnType("int");
-
                     b.Property<string>("Titel")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -91,7 +91,7 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
 
                     b.HasIndex("PublisherId");
 
-                    b.ToTable("courses");
+                    b.ToTable("Courses");
                 });
 
             modelBuilder.Entity("OnlineLearningPlatform_Efc03A.Models.Enrollment", b =>
@@ -109,16 +109,23 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal?>("FinalGrade")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<decimal>("ProgressPercentage")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
                     b.HasKey("CourseId", "StudentId");
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("Enrollments");
+                    b.ToTable("Enrollments", t =>
+                        {
+                            t.HasCheckConstraint("ck_Enrollment_FinalGrade_Constraint", "EnrollmentStatus = 1 OR FinalGrade IS NULL ");
+
+                            t.HasCheckConstraint("ck_Enrollment_ProgressPercentage_Constraint", "ProgressPercentage >= 0 AND ProgressPercentage <= 100");
+                        });
                 });
 
             modelBuilder.Entity("OnlineLearningPlatform_Efc03A.Models.Instructor", b =>
@@ -174,7 +181,7 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("students");
+                    b.ToTable("Students");
                 });
 
             modelBuilder.Entity("OnlineLearningPlatform_Efc03A.Models.Category", b =>
@@ -182,7 +189,7 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                     b.HasOne("OnlineLearningPlatform_Efc03A.Models.Category", "ParentCategory")
                         .WithMany("SubCategories")
                         .HasForeignKey("ParentCategoryId")
-                        .OnDelete(DeleteBehavior.NoAction);
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("ParentCategory");
                 });

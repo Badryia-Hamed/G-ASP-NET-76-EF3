@@ -14,6 +14,13 @@ namespace OnlineLearningPlatform_Efc03A.Configurations
         public void Configure(EntityTypeBuilder<Enrollment> builder)
         {
             builder.HasKey(E => new { E.CourseId, E.StudentId });
+            builder.Property(E => E.ProgressPercentage).HasPrecision(5, 2);
+            builder.Property(E => E.FinalGrade).HasPrecision(5, 2);
+            builder.ToTable(E =>
+            {
+                E.HasCheckConstraint("ck_Enrollment_FinalGrade_Constraint", "EnrollmentStatus = 1 OR FinalGrade IS NULL ");
+                E.HasCheckConstraint("ck_Enrollment_ProgressPercentage_Constraint", "ProgressPercentage >= 0 AND ProgressPercentage <= 100");
+            });
         }
     }
 }

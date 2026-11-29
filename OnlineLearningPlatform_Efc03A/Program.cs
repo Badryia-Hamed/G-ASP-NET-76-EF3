@@ -1,124 +1,147 @@
-﻿using OnlineLearningPlatform_Efc03A.Configurations;
+﻿using Microsoft.EntityFrameworkCore;
+using OnlineLearningPlatform_Efc03A.Configurations;
 using OnlineLearningPlatform_Efc03A.Contexts;
+using OnlineLearningPlatform_Efc03A.CRUDOperations;
 using OnlineLearningPlatform_Efc03A.Enums;
 using OnlineLearningPlatform_Efc03A.Models;
 
 namespace OnlineLearningPlatform_Efc03A
 {
     internal class Program
-    {
-        // Add-Instractor Method 
-        public static void AddInstractor(Instructor instructor, OnlineLearningDbContext context)
-        {
-            context.Instructors.Add(instructor);
-            context.SaveChanges();
-            Console.WriteLine(instructor.Id);
-
-        }
-
-        //Add-Course Method
-        public static void AddCourseToExistingInstructor(Course course, OnlineLearningDbContext context)
-        {
-            context.Courses.Add(course);
-            context.SaveChanges();
-
-        }
-
-        //Add-Students Method
-        public static void AddStudents(Student[] students, OnlineLearningDbContext context)
-        {
-            context.Students.AddRange(students);
-            context.SaveChanges();
-            foreach (var student in students) 
-            {
-                Console.WriteLine(student.Id);
-            }
-        }
-
-
-        //Add-Enrollment
-        public static void AddEnrollment(int studentId,int courseId, OnlineLearningDbContext context)
-        {
-            var IsStudentExisst = context.Students.Any(s => s.Id == studentId);
-            if(!IsStudentExisst)
-            {
-                Console.WriteLine("Student dose not Exist !");
-                return;
-            }
-            var IsCourseExisst = context.Courses.Any(c => c.Id == courseId);
-            if(!IsCourseExisst)
-            {
-                Console.WriteLine("Course dose not Exist !");
-                return;
-            }
-            if(context.Enrollments.Any(E=>E.CourseId ==courseId && E.StudentId == studentId))
-            {
-                Console.WriteLine("This Enollment Added Before");
-                return;
-            }
-            var enrollment = new Enrollment
-            {
-                StudentId = studentId,
-                CourseId = courseId,
-                EnrollmentDate = DateTime.Now,
-                EnrollmentStatus = Status.Completed
-            };
-            context.Enrollments.Add(enrollment);
-            context.SaveChanges();
-           
-
-        }
+    {   
+        
         static void Main(string[] args)
         {
             using OnlineLearningDbContext context = new OnlineLearningDbContext();
-
             //Data Seeding 
             DbInitializer.SeedStudentData(context);
             DbInitializer.SeedEnrollmentData(context);
 
             #region Create
-            // Create 
-            // Instructor
-            var instructor = new Instructor
-            {
-                FullName = "Ahmed Kamel",
-                EmailAddress = "Ahmed651@gmail.com",
-                JoinningDate = new DateTime(2029 / 11 / 18)
-            };
-            AddInstractor(instructor, context);
 
-            // Course
-            var course = new Course
-            {
-                Titel = "PHPlarvel",
-                Price = 12000,
-                CategoryId = 6,
-                IsPublished = true,
-                PublishedDate = new DateTime(2026, 11, 18),
-                PublisherId = 3
-            };
-            if (context.Categories.Any(C => C.Name.Contains("Back-End")) && context.Instructors.Any(I => I.FullName.Contains("Mostafa Ahmed")))
-            {
-                AddCourseToExistingInstructor(course, context);
-            }
-            else
-            {
-                Console.WriteLine("This Course Can't be Assigined To the Given Instructor or category!!");
-            }
+            #region Add-Instractor
+            //var instructor = new Instructor
+            //{
+            //    FullName = "Ahmed Kamel",
+            //    EmailAddress = "Ahmed651@gmail.com",
+            //    JoinningDate = new DateTime(2029 / 11 / 18)
+            //};
 
-            //Students
-            var students = new Student[]
-            {
-                new Student{ FullName = "Amira Ahmed",EmailAddress = "Amira123@gmail.come",DateOfBirth = new DateOnly (1998, 1,1) } ,
-                new Student{ FullName = "Jana Mohammed",EmailAddress = "Jana123@gmail.come",DateOfBirth = new DateOnly (1998, 1,1) } ,
-                new Student{ FullName = "Kareem Ahmed",EmailAddress = "Kareem@gmail.come",DateOfBirth = new DateOnly (1999, 1,1) }
-            };
-            AddStudents(students, context);
-
-            //Enroll A Student : When (Student | Course ) are Exist  &&  Course is (Published)  && Student Must not be Enrolled yet
-            AddEnrollment(7, 4, context); 
+            //Create.AddInstractor(instructor, context); 
             #endregion
 
+            #region Add Course To Existing Instructor
+            //var course = new Course
+            //{
+            //    Titel = "PHPlarvel",
+            //    Price = 12000,
+            //    CategoryId = 2,
+            //    IsPublished = true,
+            //    PublishedDate = new DateTime(2026, 11, 18),
+            //    PublisherId = 3
+            //};
+
+            //Create.AddCourseToExistingInstructor(course, context); 
+            #endregion
+
+            #region AddStudents
+            //var students = new Student[]
+            //{
+            //    new Student{ FullName = "Amira Ahmed",EmailAddress = "Amira123@gmail.come",DateOfBirth = new DateOnly (1998, 1,1) } ,
+            //    new Student{ FullName = "Jana Mohammed",EmailAddress = "Jana123@gmail.come",DateOfBirth = new DateOnly (1998, 1,1) } ,
+            //    new Student{ FullName = "Kareem Ahmed",EmailAddress = "Kareem@gmail.come",DateOfBirth = new DateOnly (1999, 1,1) }
+            //};
+            //Create.AddStudents(students, context); 
+            #endregion
+
+            #region AddEnrollment
+            //Create.AddEnrollment(10, 4, context);
+            //Create.AddEnrollment(8, 4, context);
+            #endregion
+
+            #endregion
+
+            #region Read
+
+            #region Find Course By Id(Find) & By Name(FirstOrDefault)
+            //Console.WriteLine(Read.FindCourseById(5, context));
+            //Console.WriteLine(Read.FindCourseByName("React Develpment", context));
+            #endregion
+
+            #region Filter Courses
+
+            //Read.FilterCourse(10000, 17000, context);
+            #endregion
+
+            #region Get Sub_Category Of Category
+            //Read.GetCategoryHierarchy("Programming/Development", context); 
+            #endregion
+
+
+            #region Course roster
+            //Read.GetStudentWithCourse(6, context);
+            #endregion
+
+            #endregion
+
+            #region Update
+            #region Change course price
+
+            //Update.ChangeCoursePrice(1, 8000, context);
+            //Update.ChangeCoursePrice(10, 8000, context); // This Id Not Exist 
+            #endregion
+
+            #region Update Prograss
+
+            //Update.UpdateProgress(2, 1,100, context);  // This is Correct
+            //Update.UpdateProgress(2, 1,1000, context); // Out Of Range 
+            //Update.UpdateProgress(2, 10,1000, context);// Not Exist
+            #endregion
+
+            #region Publish Course
+            //Update.PublishCourse(1, context); // Published Successfully
+            //Update.PublishCourse(11, context); // Can't Find This Course!!
+            #endregion
+            #endregion
+
+            #region Delete
+
+            #region Unenroll
+            //Delete.Unenroll(6, 5, context);
+            //Delete.Unenroll(6, 15, context);
+            #endregion
+
+            #region Deleting Category
+            //Delete.DeleteCategoryWithExeption(2, context); // Part 1
+            //Delete.DeleteCategoryWithHandeldExeption(1, context); // Part 2 
+            #endregion
+
+            #region Deleting Course With Enrollments
+            //Delete.DeleteCourseHasEnrollments(2,context);
+
+            ////Explaination: The course and student has a Many to Many relationship which Represented In the Enrollment Entity.
+            ////          And The Relationship Deleting Behavior For this relationship is setted to Cascade as default behavior,
+            ////          so when you delete a Course the Enrollment related data to it will be deleted automatically.
+
+            #endregion
+
+            #endregion
+
+            #region Bulk Operations
+            #region Bulk price raise
+            //var numberOfAffectedRows = context.Courses.ExecuteUpdate(C => C.SetProperty(C => C.Price, C => C.Price * 1.1m));
+            //Console.WriteLine($"Number Of Affected Rows is : {numberOfAffectedRows}");
+            #endregion
+
+            #region Bulk delete
+            //var numberOfDropedEnrollment = context.Enrollments.Where(E => E.EnrollmentStatus == Status.Dropped)
+            //                                                  .ExecuteDelete();
+            //Console.WriteLine($"Number of Deleted Rows : {numberOfDropedEnrollment}");
+            #endregion
+            #region MyRegion
+
+            #endregion
+            #endregion
 
         }
     }

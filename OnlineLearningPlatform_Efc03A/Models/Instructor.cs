@@ -11,7 +11,7 @@ namespace OnlineLearningPlatform_Efc03A.Models
         public int Id { get; set; }
         public string  FullName { get; set; }
         public string EmailAddress { get; set; }
-        public string Biography { get; set; }
+        public string? Biography { get; set; }
         public DateTime JoinningDate { get; set; }
         
         // (One-To-Many) : Instractor Publishes Many Courses

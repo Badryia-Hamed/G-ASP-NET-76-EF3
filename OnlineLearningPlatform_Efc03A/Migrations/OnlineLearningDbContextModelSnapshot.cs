@@ -56,16 +56,16 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                         new
                         {
                             Id = 2,
-                            Description = "Every Wep Tecnology",
-                            Name = "WebDevelopment",
+                            Description = "ProgramInfrastructure & More",
+                            Name = "BackEnd",
                             ParentCategoryId = 1
                         },
                         new
                         {
                             Id = 3,
                             Description = "Designes & More",
-                            Name = "Front-End",
-                            ParentCategoryId = 2
+                            Name = "FrontEnd",
+                            ParentCategoryId = 1
                         },
                         new
                         {
@@ -80,27 +80,6 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                             Description = "Front-end Development Using AngularFramework",
                             Name = "Angular",
                             ParentCategoryId = 3
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Description = "ProgramInfrastructure & More",
-                            Name = "Back-End",
-                            ParentCategoryId = 2
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Description = "Backend Development Using Asp.Net",
-                            Name = "Asp.Net",
-                            ParentCategoryId = 6
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Description = "Backend Development Using Node.Js",
-                            Name = "Node.Js",
-                            ParentCategoryId = 6
                         });
                 });
 
@@ -151,67 +130,65 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                         new
                         {
                             Id = 1,
-                            CategoryId = 2,
+                            CategoryId = 3,
                             CourseLevel = 1,
                             IsPublished = false,
                             Price = 5000m,
                             PublisherId = 1,
-                            Titel = "Front End Development"
+                            Titel = "React Development"
                         },
                         new
                         {
                             Id = 2,
-                            CategoryId = 5,
+                            CategoryId = 3,
                             CourseLevel = 2,
                             IsPublished = true,
                             Price = 7000m,
-                            PublishedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublishedDate = new DateTime(2011, 10, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PublisherId = 1,
-                            Titel = "Front End Angular"
+                            Titel = "React Development"
                         },
                         new
                         {
                             Id = 3,
-                            CategoryId = 2,
+                            CategoryId = 3,
                             CourseLevel = 3,
                             IsPublished = false,
                             Price = 9000m,
-                            PublishedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 1,
-                            Titel = "Front End Development"
+                            PublisherId = 3,
+                            Titel = "React Development"
                         },
                         new
                         {
                             Id = 4,
-                            CategoryId = 4,
-                            CourseLevel = 1,
-                            IsPublished = true,
-                            Price = 10000m,
-                            PublishedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 1,
-                            Titel = "Front End React"
+                            CategoryId = 3,
+                            CourseLevel = 3,
+                            IsPublished = false,
+                            Price = 11000m,
+                            PublisherId = 2,
+                            Titel = "Angular Development"
                         },
                         new
                         {
                             Id = 5,
-                            CategoryId = 2,
-                            CourseLevel = 3,
+                            CategoryId = 3,
+                            CourseLevel = 1,
                             IsPublished = true,
-                            Price = 11000m,
-                            PublishedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 1,
-                            Titel = "Front End Development"
+                            Price = 10000m,
+                            PublishedDate = new DateTime(2015, 8, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 3,
+                            Titel = "React Develpment"
                         },
                         new
                         {
                             Id = 6,
-                            CategoryId = 7,
+                            CategoryId = 3,
                             CourseLevel = 2,
                             IsPublished = true,
                             Price = 12000m,
-                            PublishedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PublisherId = 3,
-                            Titel = "Asp.net Development"
+                            PublishedDate = new DateTime(2016, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PublisherId = 2,
+                            Titel = "Angular Development"
                         });
                 });
 
@@ -230,16 +207,23 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal?>("FinalGrade")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<decimal>("ProgressPercentage")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
                     b.HasKey("CourseId", "StudentId");
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("Enrollments");
+                    b.ToTable("Enrollments", t =>
+                        {
+                            t.HasCheckConstraint("ck_Enrollment_FinalGrade_Constraint", "EnrollmentStatus = 1 OR FinalGrade IS NULL ");
+
+                            t.HasCheckConstraint("ck_Enrollment_ProgressPercentage_Constraint", "ProgressPercentage >= 0 AND ProgressPercentage <= 100");
+                        });
                 });
 
             modelBuilder.Entity("OnlineLearningPlatform_Efc03A.Models.Instructor", b =>
@@ -275,26 +259,26 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                         new
                         {
                             Id = 1,
-                            Biography = "Front-end Developer",
+                            Biography = "React Developer",
                             EmailAddress = "Omer@gmail.com",
                             FullName = "Omer Said",
-                            JoinningDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            JoinningDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(20)
                         },
                         new
                         {
                             Id = 2,
-                            Biography = "Mobile Developer",
+                            Biography = "Angular Developer",
                             EmailAddress = "Ahmed@gmail.com",
                             FullName = "Ahmed Amr",
-                            JoinningDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            JoinningDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(20)
                         },
                         new
                         {
                             Id = 3,
-                            Biography = "Backend Developer",
+                            Biography = "React Developer",
                             EmailAddress = "Mostafa@gmail.com",
                             FullName = "Mostafa Ahmed",
-                            JoinningDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            JoinningDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(20)
                         });
                 });
 
@@ -329,7 +313,7 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                     b.HasOne("OnlineLearningPlatform_Efc03A.Models.Category", "ParentCategory")
                         .WithMany("SubCategories")
                         .HasForeignKey("ParentCategoryId")
-                        .OnDelete(DeleteBehavior.NoAction);
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("ParentCategory");
                 });
@@ -339,7 +323,7 @@ namespace OnlineLearningPlatform_Efc03A.Migrations
                     b.HasOne("OnlineLearningPlatform_Efc03A.Models.Category", "Category")
                         .WithMany("Courses")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("OnlineLearningPlatform_Efc03A.Models.Instructor", "Publisher")
